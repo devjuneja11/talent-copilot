@@ -1,7 +1,7 @@
 """Add JD models
 
 Revision ID: 4098672a4859
-Revises: 
+Revises: 9175f4c9113c
 Create Date: 2026-10-08 17:26:28.035544
 
 """
@@ -14,7 +14,7 @@ from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
 revision: str = "4098672a4859"
-down_revision: Union[str, Sequence[str], None] = None
+down_revision: Union[str, Sequence[str], None] = "9175f4c9113c"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
