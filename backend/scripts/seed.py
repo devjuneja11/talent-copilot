@@ -45,7 +45,9 @@ async def seed_users() -> None:
 
 async def seed_resumes() -> None:
     async with AsyncSessionLocal() as session:
-        existing = await session.scalar(select(func.count()).select_from(Candidate))
+        existing = await session.scalar(
+            select(func.count()).select_from(Candidate).where(Candidate.person_type == "candidate")
+        )
         if (existing or 0) > 0:
             print("Candidates already exist — skipping resume seeding.")
             return
@@ -399,9 +401,9 @@ async def main() -> None:
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     await seed_users()
-    await seed_resumes()
     await seed_people()
     await seed_jds()
+    await seed_resumes()
     await engine.dispose()
     print("Done. Demo users:", ", ".join(u["email"] for u in DEMO_USERS))
 
